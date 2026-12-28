@@ -9,156 +9,107 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root { --sci: linear-gradient(135deg,#0284c7,#38bdf8); --math: linear-gradient(135deg,#059669,#34d399); --bg: #f1f5f9; --txt: #0f172a; --sub: #64748b; --bd: #e2e8f0; }
-* { box-sizing: border-box; font-family: 'Noto Sans Thai', sans-serif; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: var(--bg); color: var(--txt); }
-header { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bd); position: sticky; top: 0; z-index: 100; padding: 14px 18px; }
-.wrap { max-width: 980px; margin: 0 auto; }
-.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
-.sub-t { font-size: 0.9rem; color: #0284c7; font-weight: 600; margin-top: 2px; }
-.tabs { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 12px; gap: 4px; }
-.tab { border: none; padding: 8px 16px; border-radius: 9px; font-size: 0.9rem; font-weight: 500; cursor: pointer; background: transparent; color: var(--sub); transition: 0.2s; }
-.tab.sci-on { background: var(--sci); color: #fff; box-shadow: 0 3px 10px rgba(2,132,199,0.25); }
-.tab.math-on { background: var(--math); color: #fff; box-shadow: 0 3px 10px rgba(5,150,105,0.25); }
-.bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 10px; border-top: 1px solid var(--bd); }
-.prog { flex: 1; min-width: 200px; }
-.ptxt { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--sub); margin-bottom: 5px; }
-.track { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.fill { height: 100%; width: 0%; transition: width 0.3s ease; }
-.tools { display: flex; gap: 8px; }
-input, select { padding: 6px 10px; border: 1px solid var(--bd); border-radius: 8px; font-size: 0.85rem; background: #fff; outline: none; }
-input { width: 115px; }
-.main { max-width: 980px; margin: 20px auto; padding: 0 18px 40px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(125px,1fr)); gap: 12px; }
-.card { background: #fff; border-radius: 14px; padding: 16px 10px; position: relative; cursor: pointer; border: 1.5px solid var(--bd); text-align: center; transition: 0.2s; overflow: hidden; }
-.cbar { position: absolute; top: 0; left: 0; right: 0; height: 5px; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 18px -6px rgba(15,23,42,0.12); }
-.icon { width: 42px; height: 42px; margin: 0 auto 8px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-.num { font-size: 1.05rem; font-weight: 700; display: block; }
-.lbl { font-size: 0.78rem; color: var(--sub); }
-.chk { position: absolute; top: 10px; right: 8px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff; color: transparent; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.card.done { background: #f8fafc; border-color: #bbf7d0; }
-.card.done .chk { background: #22c55e; border-color: #22c55e; color: #fff; }
-.modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 200; flex-direction: column; }
-.modal.open { display: flex; }
-.mhead { background: #0f172a; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.mbtns { display: flex; gap: 6px; }
-.btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 500; text-decoration: none; color: #fff; }
-.btab { background: #334155; }
-.bok { background: #22c55e; }
-.bx { background: #ef4444; }
-iframe { flex: 1; width: 100%; border: none; background: #1e293b; }
-@media (max-width: 600px) { .top { flex-direction: column; align-items: stretch; } .tabs { width: 100%; } .tab { flex: 1; } .grid { grid-template-columns: repeat(auto-fill,minmax(100px,1fr)); gap: 10px; } }
+:root{--sci:linear-gradient(135deg,#0284c7,#38bdf8);--math:linear-gradient(135deg,#ea580c,#fb923c);--bg:#f8fafc;--txt:#0f172a;--sub:#475569;--bd:#e2e8f0}
+*{box-sizing:border-box;font-family:'Noto Sans Thai',sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt)}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;padding:14px 18px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+h1{margin:0;font-size:1.25rem;font-weight:700}
+.sub-t{font-size:.9rem;color:#0284c7;font-weight:600;margin-top:2px}
+.tabs{display:inline-flex;background:#e2e8f0;padding:4px;border-radius:12px;gap:4px}
+.tab{border:none;padding:8px 16px;border-radius:9px;font-size:.9rem;font-weight:600;cursor:pointer;background:transparent;color:var(--sub);transition:.2s}
+.tab.sci-on{background:var(--sci);color:#fff;box-shadow:0 3px 10px rgba(2,132,199,.25)}
+.tab.math-on{background:var(--math);color:#fff;box-shadow:0 3px 10px rgba(234,88,12,.25)}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.prog{flex:1;min-width:200px}
+.ptxt{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub);margin-bottom:5px}
+.track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0%;transition:width .3s ease}
+.tools{display:flex;gap:8px}
+input,select{padding:6px 10px;border:1px solid var(--bd);border-radius:8px;font-size:.85rem;background:#fff;outline:none}
+input{width:115px}
+.main{max-width:980px;margin:20px auto;padding:0 18px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
+.card{border-radius:16px;padding:18px 10px 14px;position:relative;cursor:pointer;border:1.5px solid;text-align:center;transition:.2s;overflow:hidden}
+.card.sci{background:#e0f2fe;border-color:#7dd3fc;box-shadow:0 2px 6px rgba(2,132,199,.06)}
+.card.math{background:#ffedd5;border-color:#fdba74;box-shadow:0 2px 6px rgba(234,88,12,.06)}
+.cbar{position:absolute;top:0;left:0;right:0;height:5px}
+.sci .cbar{background:#0284c7}
+.math .cbar{background:#ea580c}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 18px -6px rgba(15,23,42,.15)}
+.icon{width:44px;height:44px;margin:0 auto 8px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.num{font-size:1.05rem;font-weight:700;display:block}
+.sci .num{color:#0369a1}
+.math .num{color:#c2410c}
+.lbl{font-size:.78rem;color:var(--sub);font-weight:600}
+.chk{position:absolute;top:10px;right:8px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,0,0,.2);background:rgba(255,255,255,.9);color:transparent;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card.done{opacity:.85;border-color:#22c55e}
+.card.done .chk{background:#22c55e;border-color:#22c55e;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:200;flex-direction:column}
+.modal.open{display:flex}
+.mhead{background:#0f172a;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mbtns{display:flex;gap:6px}
+.btn{padding:6px 12px;border-radius:8px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;text-decoration:none;color:#fff}
+.btab{background:#334155}.bok{background:#22c55e}.bx{background:#ef4444}
+iframe{flex:1;width:100%;border:none;background:#1e293b}
+@media(max-width:600px){.top{flex-direction:column;align-items:stretch}.tabs,.tab{width:100%;flex:1}.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>✨ คลังแบบฝึกหัด วิทย์ - คณิต</h1>
-        <div class="sub-t">เฉพาะน้องนับตังค์ ป.4</div>
-      </div>
-      <div class="tabs">
-        <button id="t-sci" class="tab sci-on" onclick="setSubj('sci')">🔬 วิทยาศาสตร์ (84)</button>
-        <button id="t-math" class="tab" onclick="setSubj('math')">🧮 คณิตศาสตร์ (60)</button>
-      </div>
-    </div>
-    <div class="bar">
-      <div class="prog">
-        <div class="ptxt"><span id="pt">ความคืบหน้า: 0 / 84 ชุด</span><span id="pp">0%</span></div>
-        <div class="track"><div id="pf" class="fill"></div></div>
-      </div>
-      <div class="tools">
-        <input type="number" id="q" placeholder="ค้นหาชุดที่..." oninput="draw()">
-        <select id="f" onchange="draw()">
-          <option value="all">ทั้งหมด</option>
-          <option value="todo">ยังไม่ทำ</option>
-          <option value="done">ทำเสร็จแล้ว</option>
-        </select>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="top">
+<div><h1>✨ คลังแบบฝึกหัด วิทย์ - คณิต</h1><div class="sub-t">เฉพาะน้องนับตังค์ ป.4</div></div>
+<div class="tabs">
+<button id="t-sci" class="tab sci-on" onclick="setSubj('sci')">🔬 วิทยาศาสตร์ (84)</button>
+<button id="t-math" class="tab" onclick="setSubj('math')">🧮 คณิตศาสตร์ (60)</button>
+</div>
+</div>
+<div class="bar">
+<div class="prog"><div class="ptxt"><span id="pt">ความคืบหน้า: 0 / 84 ชุด</span><span id="pp">0%</span></div><div class="track"><div id="pf" class="fill"></div></div></div>
+<div class="tools">
+<input type="number" id="q" placeholder="ค้นหาชุดที่..." oninput="draw()">
+<select id="f" onchange="draw()"><option value="all">ทั้งหมด</option><option value="todo">ยังไม่ทำ</option><option value="done">ทำเสร็จแล้ว</option></select>
+</div>
+</div>
+</div>
 </header>
 <div class="main"><div id="grid" class="grid"></div></div>
 <div id="modal" class="modal">
-  <div class="mhead">
-    <span id="mt">ชุดที่ 1</span>
-    <div class="mbtns">
-      <a id="mf" href="#" target="_blank" class="btn btab">↗ เปิดเต็มจอ</a>
-      <button id="mo" class="btn bok" onclick="togCur()">✓ ทำเสร็จแล้ว</button>
-      <button class="btn bx" onclick="closeM()">✕ ปิด</button>
-    </div>
-  </div>
-  <iframe id="vw" src=""></iframe>
+<div class="mhead"><span id="mt">ชุดที่ 1</span><div class="mbtns"><a id="mf" href="#" target="_blank" class="btn btab">↗ เปิดเต็มจอ</a><button id="mo" class="btn bok" onclick="togCur()">✓ ทำเสร็จแล้ว</button><button class="btn bx" onclick="closeM()">✕ ปิด</button></div></div>
+<iframe id="vw" src=""></iframe>
 </div>
 <script>
-let subj = 'sci', cur = 1;
-const totals = { sci: 84, math: 60 };
-let done = JSON.parse(localStorage.getItem('ex_prog')) || { sci: [], math: [] };
-const themes = [
-  { b:'#0284c7', bg:'#e0f2fe', bd:'#bae6fd' },
-  { b:'#059669', bg:'#d1fae5', bd:'#a7f3d0' },
-  { b:'#7c3aed', bg:'#ede9fe', bd:'#ddd6fe' },
-  { b:'#ea580c', bg:'#ffedd5', bd:'#fed7aa' },
-  { b:'#db2777', bg:'#fce7f3', bd:'#fbcfe8' },
-  { b:'#d97706', bg:'#fef3c7', bd:'#fde68a' }
-];
-const sSci = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 3h6v2h-1v4l4.5 8A2 2 0 0 1 16.8 20H7.2a2 2 0 0 1-1.7-3L10 9V5H9V3z" fill="#fff" stroke="#0284c7" stroke-width="1.8"/><path d="M7.5 15h9l1.2 2.2c.3.6-.1 1.3-.8 1.3H7.1c-.7 0-1.1-.7-.8-1.3L7.5 15z" fill="#0ea5e9"/></svg>';
-const sMath = '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="#2563eb"/><rect x="7" y="5" width="10" height="4" rx="1" fill="#bae6fd"/><circle cx="8" cy="12" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><circle cx="16" cy="12" r="1.2" fill="#fff"/><circle cx="8" cy="16" r="1.2" fill="#fff"/><circle cx="12" cy="16" r="1.2" fill="#fff"/><rect x="14.8" y="14.8" width="2.4" height="4.5" rx="1" fill="#f97316"/></svg>';
+let subj='sci',cur=1;
+const totals={sci:84,math:60};
+let done=JSON.parse(localStorage.getItem('ex_prog'))||{sci:[],math:[]};
+const sSci='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 3h6v2h-1v4l4.5 8A2 2 0 0 1 16.8 20H7.2a2 2 0 0 1-1.7-3L10 9V5H9V3z" fill="#fff" stroke="#0284c7" stroke-width="1.8"/><path d="M7.5 15h9l1.2 2.2c.3.6-.1 1.3-.8 1.3H7.1c-.7 0-1.1-.7-.8-1.3L7.5 15z" fill="#0ea5e9"/></svg>';
+const sMath='<svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="#2563eb"/><rect x="7" y="5" width="10" height="4" rx="1" fill="#bae6fd"/><circle cx="8" cy="12" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><circle cx="16" cy="12" r="1.2" fill="#fff"/><circle cx="8" cy="16" r="1.2" fill="#fff"/><circle cx="12" cy="16" r="1.2" fill="#fff"/><rect x="14.8" y="14.8" width="2.4" height="4.5" rx="1" fill="#f97316"/></svg>';
 
-function setSubj(s) {
-  subj = s;
-  document.getElementById('t-sci').className = s === 'sci' ? 'tab sci-on' : 'tab';
-  document.getElementById('t-math').className = s === 'math' ? 'tab math-on' : 'tab';
-  document.getElementById('q').value = '';
-  draw();
-}
-
-function draw() {
-  const max = totals[subj], cnt = done[subj].filter(n => n <= max).length, pct = Math.round((cnt / max) * 100);
-  document.getElementById('pt').innerText = 'ความคืบหน้า: ' + cnt + ' / ' + max + ' ชุด';
-  document.getElementById('pp').innerText = pct + '%';
-  const fill = document.getElementById('pf');
-  fill.style.width = pct + '%';
-  fill.style.background = subj === 'sci' ? 'var(--sci)' : 'var(--math)';
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  const q = document.getElementById('q').value.trim(), f = document.getElementById('f').value;
-  const name = subj === 'sci' ? 'วิทยาศาสตร์' : 'คณิตศาสตร์', ico = subj === 'sci' ? sSci : sMath;
-
-  for (let i = 1; i <= max; i++) {
-    const isDone = done[subj].includes(i);
-    if ((q && !String(i).includes(q)) || (f === 'done' && !isDone) || (f === 'todo' && isDone)) continue;
-    const t = themes[(i - 1) % themes.length], c = document.createElement('div');
-    c.className = 'card' + (isDone ? ' done' : '');
-    if (!isDone) c.style.borderColor = t.bd;
-    c.onclick = () => openM(i);
-    c.innerHTML = '<div class="cbar" style="background:' + t.b + '"></div><button class="chk">✓</button><div class="icon" style="background:' + t.bg + '">' + ico + '</div><span class="num">ชุดที่ ' + i + '</span><span class="lbl">' + name + '</span>';
-    c.querySelector('.chk').onclick = (e) => { e.stopPropagation(); tog(i); };
-    grid.appendChild(c);
-  }
-}
-
-function openM(n) {
-  cur = n;
-  const name = subj === 'sci' ? 'วิทยาศาสตร์' : 'คณิตศาสตร์', path = 'pdf/' + subj + '/' + n + '.pdf';
-  document.getElementById('mt').innerText = name + ' • ชุดที่ ' + n;
-  document.getElementById('vw').src = path;
-  document.getElementById('mf').href = path;
-  updBtn();
-  document.getElementById('modal').classList.add('open');
-}
-
-function closeM() { document.getElementById('modal').classList.remove('open'); document.getElementById('vw').src = ''; }
-function tog(n) { const idx = done[subj].indexOf(n); idx > -1 ? done[subj].splice(idx, 1) : done[subj].push(n); localStorage.setItem('ex_prog', JSON.stringify(done)); draw(); }
-function togCur() { tog(cur); updBtn(); }
-function updBtn() {
-  const isDone = done[subj].includes(cur), btn = document.getElementById('mo');
-  btn.innerText = isDone ? '✓ เสร็จแล้ว (ยกเลิก)' : '✓ ทำเสร็จแล้ว';
-  btn.style.background = isDone ? '#475569' : '#22c55e';
-}
+function setSubj(s){subj=s;document.getElementById('t-sci').className=s==='sci'?'tab sci-on':'tab';document.getElementById('t-math').className=s==='math'?'tab math-on':'tab';document.getElementById('q').value='';draw();}
+function draw(){
+const max=totals[subj],cnt=done[subj].filter(n=>n<=max).length,pct=Math.round((cnt/max)*100);
+document.getElementById('pt').innerText='ความคืบหน้า: '+cnt+' / '+max+' ชุด';
+document.getElementById('pp').innerText=pct+'%';
+const fill=document.getElementById('pf');fill.style.width=pct+'%';fill.style.background=subj==='sci'?'var(--sci)':'var(--math)';
+const grid=document.getElementById('grid');grid.innerHTML='';
+const q=document.getElementById('q').value.trim(),f=document.getElementById('f').value;
+const name=subj==='sci'?'วิทยาศาสตร์':'คณิตศาสตร์',ico=subj==='sci'?sSci:sMath;
+for(let i=1;i<=max;i++){
+const isDone=done[subj].includes(i);
+if((q&&!String(i).includes(q))||(f==='done'&&!isDone)||(f==='todo'&&isDone))continue;
+const c=document.createElement('div');
+c.className='card '+subj+(isDone?' done':'');c.onclick=()=>openM(i);
+c.innerHTML='<div class="cbar"></div><button class="chk">✓</button><div class="icon">'+ico+'</div><span class="num">ชุดที่ '+i+'</span><span class="lbl">'+name+'</span>';
+c.querySelector('.chk').onclick=(e)=>{e.stopPropagation();tog(i);};
+grid.appendChild(c);
+}}
+function openM(n){cur=n;const name=subj==='sci'?'วิทยาศาสตร์':'คณิตศาสตร์',path='pdf/'+subj+'/'+n+'.pdf';document.getElementById('mt').innerText=name+' • ชุดที่ '+n;document.getElementById('vw').src=path;document.getElementById('mf').href=path;updBtn();document.getElementById('modal').classList.add('open');}
+function closeM(){document.getElementById('modal').classList.remove('open');document.getElementById('vw').src='';}
+function tog(n){const idx=done[subj].indexOf(n);idx>-1?done[subj].splice(idx,1):done[subj].push(n);localStorage.setItem('ex_prog',JSON.stringify(done));draw();}
+function togCur(){tog(cur);updBtn();}
+function updBtn(){const isDone=done[subj].includes(cur),btn=document.getElementById('mo');btn.innerText=isDone?'✓ เสร็จแล้ว (ยกเลิก)':'✓ ทำเสร็จแล้ว';btn.style.background=isDone?'#475569':'#22c55e';}
 draw();
 </script>
 </body>
