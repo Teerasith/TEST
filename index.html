@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังแบบฝึกหัด วิทย์ - คณิต</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-sci: #0284c7;
+            --bg-sci: #e0f2fe;
+            --primary-math: #059669;
+            --bg-math: #d1fae5;
+            --text-dark: #1e293b;
+            --bg-body: #f8fafc;
+        }
+        * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+        body { margin: 0; background-color: var(--bg-body); color: var(--text-dark); }
+        
+        header {
+            background: #ffffff;
+            padding: 16px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { margin: 0 0 12px 0; font-size: 1.4rem; }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #e2e8f0;
+            color: #475569;
+            transition: all 0.2s;
+        }
+        .tab-btn.active-sci { background: var(--primary-sci); color: white; }
+        .tab-btn.active-math { background: var(--primary-math); color: white; }
+
+        .container { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 10px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card.sci { border-color: var(--bg-sci); }
+        .card.math { border-color: var(--bg-math); }
+        
+        .card-num { font-size: 1.2rem; font-weight: 700; display: block; margin-bottom: 4px; }
+        .card-label { font-size: 0.85rem; color: #64748b; }
+        
+        /* สถานะทำเสร็จแล้ว */
+        .done-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: transparent;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        .card.completed .done-badge { background: #22c55e; color: white; }
+        .card.completed { background: #f0fdf4; }
+
+        /* หน้าต่างเปิดอ่าน PDF (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 200;
+            flex-direction: column;
+        }
+        .modal.open { display: flex; }
+        .modal-header {
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title { font-weight: 600; font-size: 1.1rem; }
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-action {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .btn-check { background: #22c55e; color: white; }
+        .btn-close { background: #ef4444; color: white; }
+        .pdf-viewer { flex: 1; width: 100%; border: none; background: #334155; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 คลังแบบฝึกหัด วิทย์ - คณิต</h1>
+    <div class="tabs">
+        <button id="btn-sci" class="tab-btn active-sci" onclick="switchSubject('sci')">🔬 วิทยาศาสตร์ (1-60)</button>
+        <button id="btn-math" class="tab-btn" onclick="switchSubject('math')">📐 คณิตศาสตร์ (1-60)</button>
+    </div>
+</header>
+
+<div class="container">
+    <div id="exercise-grid" class="grid"></div>
+</div>
+
+<!-- หน้าต่างแสดงผล PDF -->
+<div id="pdf-modal" class="modal">
+    <div class="modal-header">
+        <span id="modal-title" class="modal-title">แบบฝึกหัดชุดที่ 1</span>
+        <div class="modal-actions">
+            <button id="modal-check-btn" class="btn-action btn-check" onclick="toggleCurrentComplete()">✓ ทำเสร็จแล้ว</button>
+            <button class="btn-action btn-close" onclick="closeModal()">✕ ปิด</button>
+        </div>
+    </div>
+    <iframe id="pdf-frame" class="pdf-viewer" src=""></iframe>
+</div>
+
+<script>
+    let currentSubject = 'sci';
+    let currentNumber = 1;
+    const totalFiles = 60;
+
+    // โหลดประวัติการทำแบบฝึกหัดจากเครื่อง
+    let completedData = JSON.parse(localStorage.getItem('exercise_progress')) || { sci: [], math: [] };
+
+    function switchSubject(subj) {
+        currentSubject = subj;
+        document.getElementById('btn-sci').className = subj === 'sci' ? 'tab-btn active-sci' : 'tab-btn';
+        document.getElementById('btn-math').className = subj === 'math' ? 'tab-btn active-math' : 'tab-btn';
+        renderGrid();
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById('exercise-grid');
+        grid.innerHTML = '';
+        const subjName = currentSubject === 'sci' ? 'วิทย์' : 'คณิต';
+
+        for (let i = 1; i <= totalFiles; i++) {
+            const isDone = completedData[currentSubject].includes(i);
+            const card = document.createElement('div');
+            card.className = `card ${currentSubject} ${isDone ? 'completed' : ''}`;
+            card.onclick = () => openPdf(i);
+
+            card.innerHTML = `
+                <button class="done-badge" title="ทำเครื่องหมายว่าทำแล้ว" onclick="event.stopPropagation(); toggleComplete(${i})">✓</button>
+                <span class="card-num">ชุดที่ ${i}</span>
+                <span class="card-label">วิชา${subjName}</span>
+            `;
+            grid.appendChild(card);
+        }
+    }
+
+    function openPdf(num) {
+        currentNumber = num;
+        const subjName = currentSubject === 'sci' ? 'วิทยาศาสตร์' : 'คณิตศาสตร์';
+        document.getElementById('modal-title').innerText = `วิชา${subjName} - ชุดที่ ${num}`;
+        
+        // ตั้งชื่อไฟล์ให้ตรงกับโฟลเดอร์ เช่น pdf/sci/1.pdf และ pdf/math/1.pdf
+        const filePath = `pdf/${currentSubject}/${num}.pdf`;
+        document.getElementById('pdf-frame').src = filePath;
+        
+        updateModalCheckBtn();
+        document.getElementById('pdf-modal').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('pdf-modal').classList.remove('open');
+        document.getElementById('pdf-frame').src = '';
+    }
+
+    function toggleComplete(num) {
+        const list = completedData[currentSubject];
+        const index = list.indexOf(num);
+        if (index > -1) {
+            list.splice(index, 1);
+        } else {
+            list.push(num);
+        }
+        localStorage.setItem('exercise_progress', JSON.stringify(completedData));
+        renderGrid();
+    }
+
+    function toggleCurrentComplete() {
+        toggleComplete(currentNumber);
+        updateModalCheckBtn();
+    }
+
+    function updateModalCheckBtn() {
+        const isDone = completedData[currentSubject].includes(currentNumber);
+        const btn = document.getElementById('modal-check-btn');
+        btn.innerText = isDone ? '✓ ทำเสร็จแล้ว (ยกเลิก)' : '✓ ทำเครื่องหมายว่าเสร็จ';
+        btn.style.background = isDone ? '#64748b' : '#22c55e';
+    }
+
+    // เริ่มต้นแสดงผล
+    renderGrid();
+</script>
+
+</body>
+</html>
